@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Ojuolape 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --red:    #C8102E;
+      --dark:   #111111;
+      --black:  #0A0A0A;
+      --gold:   #D4AF37;
+      --cream:  #FAF0E6;
+      --white:  #FFFFFF;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Lora', serif;
+      overflow-x: hidden;
+    }
+ 
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+ 
+    /* ── HERO SECTION ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 30%, #2a0010 0%, var(--black) 70%);
+      z-index: 1;
+    }
+ 
+    /* Red glow blobs */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+    }
+    .hero::before {
+      width: 500px; height: 500px;
+      background: var(--red);
+      top: -120px; left: -100px;
+      animation: pulse 5s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      width: 400px; height: 400px;
+      background: #8B0000;
+      bottom: -100px; right: -80px;
+      animation: pulse 6s ease-in-out infinite alternate-reverse;
+    }
+ 
+    @keyframes pulse {
+      from { opacity: 0.25; transform: scale(1); }
+      to   { opacity: 0.5;  transform: scale(1.12); }
+    }
+ 
+    /* ── SCROLLING TICKER ── */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 18px 0;
+      background: var(--red);
+      position: relative;
+      z-index: 2;
+      margin-bottom: 60px;
+    }
+ 
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 18s linear infinite;
+    }
+ 
+    .ticker-track span {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-right: 80px;
+    }
+ 
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+ 
+    /* ── HERO CONTENT ── */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 24px;
+    }
+ 
+    .hero-eyebrow {
+      font-family: 'Lora', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+ 
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white);
+      text-shadow: 0 0 60px rgba(200,16,46,0.6);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+ 
+    .hero-name span {
+      color: var(--red);
+      display: block;
+    }
+ 
+    .hero-sub {
+      margin-top: 20px;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.65);
+      font-style: italic;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.9s forwards;
+    }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* ── VIEW WISHES BUTTON ── */
+    .btn-wrap {
+      margin-top: 52px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 1.2s forwards;
+    }
+ 
+    .btn-wishes {
+      display: inline-block;
+      padding: 18px 52px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--red);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.35s, background 0.35s, box-shadow 0.35s;
+      box-shadow: 0 0 30px rgba(200,16,46,0.45);
+    }
+ 
+    .btn-wishes::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+      z-index: 0;
+    }
+ 
+    .btn-wishes:hover::before { transform: scaleX(1); }
+    .btn-wishes:hover { color: var(--red); box-shadow: 0 0 50px rgba(200,16,46,0.7); }
+    .btn-wishes span { position: relative; z-index: 1; }
+ 
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.5;
+      animation: fadeUp 1s ease 2s forwards, bobble 2.5s ease 3s infinite;
+      z-index: 3;
+    }
+    .scroll-cue span {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .scroll-cue svg { animation: bounce 1.4s ease infinite; }
+    @keyframes bobble {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(5px); }
+    }
+ 
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, transparent, var(--red), var(--gold), var(--red), transparent);
+    }
+ 
+    /* ── WISHES SECTION ── */
+    #wishes {
+      background: var(--dark);
+      position: relative;
+      z-index: 1;
+      padding: 90px 5% 100px;
+    }
+ 
+    .wishes-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+ 
+    .wishes-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+ 
+    .wishes-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: 0 0 40px rgba(200,16,46,0.4);
+    }
+ 
+    .wishes-header p {
+      margin-top: 10px;
+      color: var(--gold);
+      font-style: italic;
+      letter-spacing: 0.2em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+ 
+    /* ── PHOTO FLOAT ── */
+    .photo-float {
+      float: right;
+      margin: 0 0 28px 40px;
+      width: clamp(180px, 30vw, 320px);
+      aspect-ratio: 3/4;
+      border: 3px solid var(--red);
+      box-shadow: 6px 6px 0 var(--gold), 0 0 50px rgba(200,16,46,0.3);
+      overflow: hidden;
+      position: relative;
+      background: #111;
+    }
+
+    .photo-float img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ── WISH TEXT ── */
+    .wish-text {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      line-height: 2;
+      color: rgba(255,255,255,0.88);
+    }
+ 
+    .wish-text p {
+      margin-bottom: 1.6em;
+    }
+ 
+    .wish-text p:first-child::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4em;
+      font-weight: 900;
+      color: var(--red);
+      float: left;
+      line-height: 0.75;
+      margin: 0.1em 0.1em 0 0;
+    }
+ 
+    .wish-highlight {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 600;
+    }
+ 
+    .wish-text .signature {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(200,16,46,0.35);
+      font-style: italic;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.95rem;
+    }
+ 
+    /* clearfix */
+    .wishes-inner::after { content: ''; display: table; clear: both; }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      text-align: center;
+      padding: 36px 20px;
+      position: relative;
+      z-index: 1;
+    }
+ 
+    footer p {
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+ 
+    footer .hearts {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      animation: heartbeat 1.5s ease infinite;
+    }
+    .photo-label{
+      
+        height: fit-content;
+    }
+ 
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      40%      { transform: scale(1.25); }
+      60%      { transform: scale(1.1); }
+    }
+ 
+    /* ── REDUCED MOTION ── */
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  
+/* =========================
+RESPONSIVE DESIGN
+========================= */
+@media (max-width:1024px){
+.hero-name{font-size:clamp(3rem,9vw,6rem);}
+.ticker-track span{font-size:clamp(1.2rem,3vw,2rem);}
+}
+@media (max-width:768px){
+.hero{padding:80px 15px;}
+.hero-content{width:100%;}
+.photo-float{float:none;width:100%;max-width:350px;margin:0 auto 30px;}
+.btn-wishes{padding:16px 32px;font-size:1rem;}
+}
+@media (max-width:480px){
+.hero-name{font-size:3rem;}
+.hero-sub{font-size:.95rem;padding:0 10px;}
+.hero-eyebrow{font-size:.8rem;letter-spacing:.2em;}
+.btn-wishes{width:100%;max-width:280px;padding:15px;}
+.wish-text{font-size:1rem;line-height:1.7;}
+.wish-text p:first-child::first-letter{font-size:3em;}
+.photo-float{max-width:100%;}
+footer p{font-size:.7rem;}
+}
+
+</style>
+</head>
+<body>
+ 
+<canvas id="confetti-canvas"></canvas>
+ 
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+ 
+  <!-- Scrolling Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <!-- duplicated so it loops seamlessly -->
+      <span>🎂 Happy Birthday To You Ojuolape 🎉</span>
+      <span>🎁 Happy Birthday To You Ojuolape 🎊</span>
+      <span>❤️ Happy Birthday To You Ojuolape 🎂</span>
+      <span>🎉 Happy Birthday To You Ojuolape 🎁</span>
+      <!-- duplicate set -->
+      <span>🎂 Happy Birthday To You Ojuolape 🎉</span>
+      <span>🎁 Happy Birthday To You Ojuolape 🎊</span>
+      <span>❤️ Happy Birthday To You Ojuolape 🎂</span>
+      <span>🎉 Happy Birthday To You Ojuolape 🎁</span>
+    </div>
+  </div>
+ 
+  <div class="hero-content">
+    <p class="hero-eyebrow">Today We Celebrate</p>
+    <h1 class="hero-name">
+      Ojuolape
+      <span>🎂</span>
+    </h1>
+    <p class="hero-sub">A day as beautiful as the soul we're celebrating</p>
+    <div class="btn-wrap">
+      <a class="btn-wishes" href="#wishes" onclick="smoothScroll(event)">
+        <span>View Wishes</span>
+      </a>
+    </div>
+  </div>
+ 
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+ 
+</section>
+ 
+<div class="divider"></div>
+ 
+<!-- ═══════════ WISHES ═══════════ -->
+<section id="wishes">
+  <div class="wishes-inner">
+ 
+    <div class="wishes-header">
+      <h2>Birthday Wishes 🌹</h2>
+      <p>With all the love in the world</p>
+    </div>
+   
+ 
+    <!-- Floating picture placeholder -->
+    <div class="photo-float">
+  <img src="https://i.postimg.cc/Z5K6WWhL/IMG-20260609-WA0068.jpg" alt="Ojuolape">
+</div>
+ 
+    <div class="wish-text">
+      <p>
+        Today, the world became a little brighter  because it is the day <span class="wish-highlight">Ojuolape</span> was born.
+        Words are rarely enough to capture the kind of light you bring into every room, every conversation, every moment you grace with your presence.
+        But on this special day, let us try, because you deserve nothing less than the fullest outpouring of love, gratitude, and admiration.
+      </p>
+      <p>
+      DUDU!!!! enjoyed moments with you than you expect(AMULUDUN) 
+        There is a warmth in your spirit that is <span class="wish-highlight">unmistakably yours</span>, a kindness so deep it flows naturally from everything you do.
+        You give so freely of yourself  your time, your laughter, your wisdom  and the world is richer because of it.
+      </p>
+      <p>
+        May this birthday mark the beginning of your most beautiful chapter yet. May every door you knock on swing wide open.
+        May every dream you have dared to dream quietly in the still of the night come rushing toward you with breathtaking speed.
+        May the universe conspire in your favour, not just today, but in every single day that follows.
+      </p>
+      <p>
+        May your year be laced with <span class="wish-highlight">laughter so deep your belly aches</span>, with love so genuine it brings tears of joy to your eyes,
+        with victories so sweet they make every past struggle feel worth it. May you look back at this birthday one year from now
+        and marvel at just how far you have come.
+      </p>
+      <p>
+      اللَّهُمَّ أَطِلْ عُمْرِي فِي طَاعَتِكَ وَبَارِكْ لِي فِي عُمْرِي
+      </p>
+      <p>
+       "O Allah, prolong my life in Your obedience and bless my lifespan."
+      </p>
+      <p>
+        Happy Birthday, dearest Ojuolape. 🎂❤️🖤 May this year surpass every year before it in beauty, abundance, and love.
+        Here is to you celebrated, adored, and cherished beyond measure.
+      </p>
+ 
+      <p class="signature">With endless love and the brightest wishes, always. 🌹</p>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="hearts">❤️🖤❤️</div>
+  <p>Happy Birthday Ojuolape &nbsp;•&nbsp; Made with love</p>
+</footer>
+ 
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+  /* Smooth scroll for the button */
+  function smoothScroll(e) {
+    e.preventDefault();
+    document.getElementById('wishes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+ 
+  /* Confetti */
+  (function () {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+ 
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+ 
+    const COLORS = ['#C8102E','#D4AF37','#FFFFFF','#8B0000','#FF6B6B','#FFD700'];
+ 
+    function Particle() {
+      this.reset = function () {
+        this.x  = Math.random() * W;
+        this.y  = Math.random() * H - H;
+        this.w  = Math.random() * 10 + 5;
+        this.h  = Math.random() * 5 + 3;
+        this.vx = (Math.random() - 0.5) * 1.5;
+        this.vy = Math.random() * 2.5 + 1;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin  = (Math.random() - 0.5) * 0.18;
+        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.alpha = Math.random() * 0.6 + 0.4;
+      };
+      this.reset();
+    }
+ 
+    for (let i = 0; i < 100; i++) {
+      const p = new Particle();
+      p.y = Math.random() * H; // scatter on load
+      particles.push(p);
+    }
+ 
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.y > H + 20) p.reset();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+</script>
+</body>
+</html>
+ 
